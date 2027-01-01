@@ -69,7 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
     item.addEventListener('input', function() {
       const query = normalizeItemName(this.value)
       document.querySelectorAll(".recipe .teleport h3").forEach((item) => {
-        if (!normalizeItemName(item.textContent).includes(query)) {
+        const names = [item.textContent, item.dataset.search].filter(Boolean).join(', ')
+        if (!normalizeItemName(names).includes(query)) {
           item.closest('.recipe').style.display = 'none';
         } else {
           item.closest('.recipe').style.display = 'block';
