@@ -66,9 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Поиск предметов
   document.querySelectorAll("header form input").forEach((item) => {
-    item.addEventListener('keyup', function() {
+    item.addEventListener('input', function() {
+      const query = normalizeItemName(this.value)
       document.querySelectorAll(".recipe .teleport h3").forEach((item) => {
-        if (item.textContent.toLowerCase().indexOf(this.value.toLowerCase()) === -1) {
+        if (!normalizeItemName(item.textContent).includes(query)) {
           item.closest('.recipe').style.display = 'none';
         } else {
           item.closest('.recipe').style.display = 'block';
@@ -88,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function normalizeItemName(text) {
-    return text.trim().replace(/\s+/g, ' ').toLowerCase()
+    return text.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+ур\.?\s*(?=\d)/g, ' ').replace(/\s+/g, ' ')
   }
 
   function getTooltipTitle(button) {
@@ -126,19 +127,42 @@ document.addEventListener('DOMContentLoaded', () => {
     return ''
   }
 
+  function toggleSource(button) {
+    const hint = button.nextElementSibling
+    const show = hint.hidden
+
+    button.closest('.teleport').querySelectorAll('[data-source][aria-expanded="true"]').forEach((other) => {
+      other.setAttribute('aria-expanded', 'false')
+      other.nextElementSibling.hidden = true
+    })
+
+    button.setAttribute('aria-expanded', String(show))
+    hint.hidden = !show
+    UIkit.tooltip(button).hide()
+    UIkit.update(document.body, 'update')
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.recipe .craft-parts button')
+    if (!button) return
+    if (button.hasAttribute('data-source')) toggleSource(button)
+    else openRecipeByName(getTooltipTitle(button))
+  })
+
   function bindPinnedNotification(message) {
     if (!message) return
 
     message.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return
       if (event.target.closest('.uk-notification-close')) return
-
+      const source = event.target.closest('[data-source]')
       const itemName = getNotificationItemName(event.target)
 
       event.preventDefault()
       event.stopImmediatePropagation()
 
-      if (itemName.length > 0) openRecipeByName(itemName)
+      if (source) toggleSource(source)
+      else if (itemName.length > 0) openRecipeByName(itemName)
     }, true)
   }
 
