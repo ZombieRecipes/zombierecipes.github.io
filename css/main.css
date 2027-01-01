@@ -54,7 +54,7 @@ a:hover,a:focus{-webkit-transition:all .2s ease;-moz-transition:all .2s ease;-ms
 .main-container .uk-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;box-shadow:var(--shadow)!important}
 .main-container .uk-card-body{padding:15px 280px 15px 15px}
 @media (min-width:960px){
-  body:not(:has(.uk-notification-message)) #component .uk-card-body{padding-right:15px}
+  body:not(:has(.uk-notification-message)) :is(#component,#set) .uk-card-body{padding-right:15px}
 }
 @media (max-width:1600px){
 .main-container .uk-card-body{padding-right:290px}
@@ -131,8 +131,9 @@ h2{font-size:26px}
 
 .recipe[data-item]>.uk-dropdown{width:min(464px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow-y:auto}
 .craft-parts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
-.craft-parts .uk-button-empty{position:relative;display:block}
-.craft-parts .craft-qty{position:absolute;bottom:0;right:0;padding:1px 5px;background:#111e;color:#fff;border-radius:6px 0 0;font-size:13px;font-weight:700}
+.teleport .uk-button-empty{position:relative}
+.craft-parts .uk-button-empty{display:block}
+.teleport .craft-qty{position:absolute;bottom:0;right:0;padding:1px 5px;background:#111e;color:#fff;border-radius:6px 0 0;font-size:13px;font-weight:700}
 .craft-parts [aria-expanded="true"]{outline:2px solid var(--accent-color);outline-offset:1px}
 .craft-source{order:1;flex:0 0 100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:8px;background:var(--teleport-bg);font-size:14px;line-height:1.45}
 .craft-source p{margin:4px 0 0}
