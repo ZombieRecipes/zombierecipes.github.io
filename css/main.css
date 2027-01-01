@@ -53,6 +53,9 @@ a:hover,a:focus{-webkit-transition:all .2s ease;-moz-transition:all .2s ease;-ms
 .main-container{margin-left:180px;background:var(--page-bg);min-height:100vh}
 .main-container .uk-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;box-shadow:var(--shadow)!important}
 .main-container .uk-card-body{padding:15px 280px 15px 15px}
+@media (min-width:960px){
+  body:not(:has(.uk-notification-message)) #component .uk-card-body{padding-right:15px}
+}
 @media (max-width:1600px){
 .main-container .uk-card-body{padding-right:290px}
 }
