@@ -130,6 +130,11 @@ h2{font-size:26px}
 .uk-button-empty span{max-width:130px;padding:10px;box-sizing:border-box;display:inline-block;line-height:18px;text-align:left;vertical-align:middle}
 
 .recipe[data-item]>.uk-dropdown{width:min(464px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow-y:auto}
+#bezumie{scroll-margin-top:100px}
+.madness-levels{display:grid;grid-template-columns:repeat(5,minmax(0,64px));justify-content:space-between;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.madness-levels li{color:var(--muted-text);font-size:13px;font-weight:700;line-height:1.4;text-align:center}
+.madness-levels li img{display:block;width:100%;max-width:64px;height:auto;margin:0 auto 4px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.uk-notification .madness-levels{grid-template-columns:repeat(5,minmax(0,45px))}
 .craft-parts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
 .teleport .uk-button-empty{position:relative}
 .craft-parts .uk-button-empty{display:block}
